@@ -120,6 +120,8 @@ def _build_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(RequestLoggingMiddleware)
 
     # Global exception handlers
+    from fastapi import HTTPException
+
     @app.exception_handler(RequestValidationError)
     async def _validation_handler(
         request: Request, exc: RequestValidationError
@@ -135,6 +137,20 @@ def _build_app(settings: Settings | None = None) -> FastAPI:
                 message=message,
                 field=field,
                 extra={"errors": errors},
+                request_id=rid,
+            ).model_dump(mode="json"),
+        )
+
+    @app.exception_handler(HTTPException)
+    async def _http_exception_handler(
+        request: Request, exc: HTTPException
+    ) -> JSONResponse:
+        rid = getattr(request.state, "request_id", "")
+        return JSONResponse(
+            status_code=exc.status_code,
+            content=APIResponse.fail(
+                code="HTTP_ERROR",
+                message=exc.detail,
                 request_id=rid,
             ).model_dump(mode="json"),
         )

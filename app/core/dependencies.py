@@ -5,11 +5,12 @@ from __future__ import annotations
 import typing
 from typing import Annotated
 
+from app.jobs.in_memory_job_manager import InMemoryJobManager
 from fastapi import Depends, Request
 
 from app.core.config import Settings, get_settings
 from app.core.logging import get_logger, set_request_id
-from app.jobs.manager import InMemoryJobManager, JobManager
+from app.jobs.manager import JobManager
 
 
 # ---------------------------------------------------------------------------
