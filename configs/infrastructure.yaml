@@ -1,0 +1,108 @@
+VM_Control:
+  PowerControl:
+    start_vm:
+      type: POST
+      args:
+        vm_name:
+          - vm1
+          - vm2
+          - vm3
+      make: start-vm
+      description: Start a virtual machine by name
+      async_execution: false
+      audit_enabled: true
+
+    stop_vm:
+      type: POST
+      args:
+        vm_name:
+          - vm1
+          - vm2
+      make: stop-vm
+      description: Stop a virtual machine by name
+      async_execution: false
+      audit_enabled: true
+
+    restart_vm:
+      type: POST
+      args:
+        vm_name:
+          - vm1
+          - vm2
+          - vm3
+      make: restart-vm
+      description: Restart a virtual machine by name
+      async_execution: false
+      audit_enabled: true
+
+  SnapshotControl:
+    create_snapshot:
+      type: POST
+      args:
+        vm_name:
+          - vm1
+          - vm2
+      make: create-snapshot
+      description: Create a snapshot of a VM
+      async_execution: true
+      audit_enabled: true
+
+VPN_Control:
+  Clients:
+    reload_client:
+      type: POST
+      args:
+        client:
+          - user1
+          - user2
+      make: reload-client
+      description: Reload a VPN client configuration
+      async_execution: false
+      audit_enabled: true
+
+    status:
+      type: GET
+      args:
+        client:
+          - user1
+          - user2
+          - all
+      make: vpn-status
+      description: Get VPN client status
+      async_execution: false
+      audit_enabled: true
+
+Docker_Control:
+  ContainerLifecycle:
+    compose_up:
+      type: POST
+      args:
+        project:
+          - webapp
+          - api-gateway
+      make: compose-up
+      description: Run docker-compose up for a project
+      async_execution: true
+      audit_enabled: true
+
+    compose_down:
+      type: POST
+      args:
+        project:
+          - webapp
+          - api-gateway
+      make: compose-down
+      description: Run docker-compose down for a project
+      async_execution: true
+      audit_enabled: true
+
+    build_image:
+      type: POST
+      args:
+        service:
+          - frontend
+          - backend
+      make: build-image
+      description: Build a Docker image for a service
+      async_execution: true
+      audit_enabled: true
