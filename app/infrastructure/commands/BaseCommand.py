@@ -1,5 +1,5 @@
-from ...domain.models.command import CommandDefinition, ExecutionResult
-from ..process_runner import ProcessRunner
+from app.domain.models.command import CommandDefinition, ExecutionResult
+from app.infrastructure.process_runner import ProcessRunner
 
 
 from abc import ABC, abstractmethod

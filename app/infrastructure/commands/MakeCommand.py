@@ -1,8 +1,8 @@
-from .BaseCommand import BaseCommand
+from app.infrastructure.commands.BaseCommand import BaseCommand
+from app.domain.models.command import CommandDefinition, ExecutionResult, RunnerTypeEnum
+from app.core.logging import get_logger
 
-from ...domain.models.command import CommandDefinition, ExecutionResult, RunnerTypeEnum
-from ..runner_factory import logger
-
+logger = get_logger(__name__)
 
 class MakeCommand(BaseCommand):
     """Runner that executes make targets safely.

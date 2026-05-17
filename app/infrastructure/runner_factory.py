@@ -10,8 +10,8 @@ from typing import Any
 
 from app.core.logging import get_logger
 from app.domain.models.command import CommandDefinition, RunnerTypeEnum
-from .commands.BaseCommand import BaseCommand
-from .commands.MakeCommand import MakeCommand
+from app.infrastructure.commands.BaseCommand import BaseCommand
+from app.infrastructure.commands.MakeCommand import MakeCommand
 from app.infrastructure.process_runner import ProcessRunner
 
 logger = get_logger(__name__)
